@@ -1,0 +1,89 @@
+{
+  "name": "turnhook",
+  "version": "0.2.0",
+  "description": "Lets servers you connect push messages into a Claude session over an outbound long-poll. Add one with /turnhook add <url>; pairing issues the token.",
+  "license": "MIT",
+  "repository": "https://github.com/JedimEmO/turnhook",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "endpoint": {
+      "type": "string",
+      "title": "Endpoint",
+      "description": "One server named here instead of with /turnhook add, such as https://turnhook.example.com. Suits unattended sessions. Empty adds none.",
+      "default": ""
+    },
+    "token": {
+      "type": "string",
+      "title": "Token",
+      "description": "The token for the endpoint above, sent as Authorization: Bearer. Empty sends no credential.",
+      "sensitive": true,
+      "default": ""
+    },
+    "name": {
+      "type": "string",
+      "title": "Client name",
+      "description": "A label the server can route by, such as a project or machine name.",
+      "default": ""
+    },
+    "allowInsecure": {
+      "type": "boolean",
+      "title": "Allow plain http",
+      "description": "Permit http:// to a host that is not loopback. Off by default, because the token and every message would cross the network in clear text.",
+      "default": false
+    },
+    "waitSeconds": {
+      "type": "number",
+      "title": "Long-poll wait",
+      "description": "How long the server may hold one poll open, in seconds (5 to 300).",
+      "default": 50
+    },
+    "maxPerMinute": {
+      "type": "number",
+      "title": "Deliveries per minute",
+      "description": "The most messages handed to Claude in any one minute. The rest wait their turn.",
+      "default": 6
+    },
+    "triage": {
+      "type": "string",
+      "title": "Triage",
+      "description": "Have a smaller model judge each message before the main thread sees it.",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off"
+    },
+    "triageModel": {
+      "type": "string",
+      "title": "Triage model",
+      "description": "Model alias or id that judges messages.",
+      "default": "haiku"
+    },
+    "triageInstructions": {
+      "type": "string",
+      "title": "Triage instructions",
+      "description": "What should and should not reach the main thread, in your own words.",
+      "default": ""
+    },
+    "triageOnFailure": {
+      "type": "string",
+      "title": "When triage fails",
+      "description": "What happens to a message when the triage model gives no usable verdict.",
+      "options": [
+        "drop",
+        "deliver"
+      ],
+      "default": "drop"
+    },
+    "replies": {
+      "type": "string",
+      "title": "Replies",
+      "description": "Let Claude answer an event that asks for a reply. The answer is sent to the server, so turn it on only for a server you trust with what the session knows.",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "turnhook",
+  "owner": { "name": "JedimEmO" },
+  "plugins": [
+    {
+      "name": "turnhook",
+      "source": "./",
+      "description": "Lets servers you connect push messages into a Claude session over an outbound long-poll"
+    }
+  ]
+}
