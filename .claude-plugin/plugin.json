@@ -1,6 +1,5 @@
 {
   "name": "turnhook",
-  "version": "0.2.0",
   "description": "Lets servers you connect push messages into a Claude session over an outbound long-poll. Add one with /turnhook add <url>; pairing issues the token.",
   "license": "MIT",
   "repository": "https://github.com/JedimEmO/turnhook",
